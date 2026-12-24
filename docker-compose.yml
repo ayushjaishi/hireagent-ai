@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: hireagent-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hireagent
+    ports:
+      - "5432:5432"
+    volumes:
+      - hireagent_data:/var/lib/postgresql/data
+volumes:
+  hireagent_data:
